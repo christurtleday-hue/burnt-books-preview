@@ -1,0 +1,127 @@
+/* =====================================================================
+   Site skin matching the photoreal bookcase: walnut chrome, worn brass
+   plates, warm lamplight, parchment reading surfaces. Loaded last.
+   ===================================================================== */
+:root{
+  --walnut:url(../assets/photo/walnut-h.webp);
+  --brass:url(../assets/photo/brass.webp);
+  --paper:url(../assets/img/tex-paper.webp);
+  --bg:#ebe0c8; --surface:#faf3e3; --surface2:#f2e6cd; --line:#d3bf98;
+  --wood-ink:#f4e4c4; --wood-muted:#d9c3a0;
+  --shadow:0 1px 2px rgba(70,45,20,.10),0 8px 22px rgba(70,45,20,.12);
+}
+:root[data-theme=lamplight]{ --bg:#221b15; --surface:#30281f; --surface2:#382f25; --line:#54463a }
+
+body{background-color:var(--bg);
+  background-image:radial-gradient(1200px 640px at 50% -160px,rgba(255,206,140,.5),transparent 70%),radial-gradient(900px 700px at 100% 100%,rgba(160,110,50,.10),transparent 70%);
+  background-attachment:fixed}
+:root[data-theme=lamplight] body{background-image:radial-gradient(1100px 620px at 50% -200px,rgba(255,165,80,.16),transparent 70%),
+  linear-gradient(rgba(20,13,8,.86),rgba(20,13,8,.86)),var(--walnut);background-size:auto,auto,900px}
+
+/* ---------- preview banner ---------- */
+.preview-banner{position:relative;z-index:30;text-align:center;font:700 .8rem var(--sans);letter-spacing:.04em;padding:6px 12px;
+  color:#2a1904;background:repeating-linear-gradient(135deg,#e9c46a 0 14px,#dfb455 14px 28px);border-bottom:1px solid #8a6420}
+
+/* ---------- header: a walnut rail with a brass name plate ---------- */
+header.site{background:linear-gradient(180deg,rgba(255,220,170,.16),rgba(0,0,0,.25) 60%,rgba(0,0,0,.45)),var(--walnut) 0 40%/700px,#3a2313;
+  border-bottom:0;box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(40,18,4,.35);backdrop-filter:none}
+.brand{color:#2b1904;font:700 1.02rem "BB Cinzel",var(--serif);letter-spacing:.1em;text-transform:uppercase;padding:6px 20px;
+  border-style:solid;border-width:0 18px;border-image:var(--brass) 0 80 fill/0 18px stretch;text-shadow:0 1px 0 rgba(255,238,195,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.brand .ember{width:11px;height:11px}
+.bar nav a{color:var(--wood-ink);opacity:.92;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.bar nav a:hover,.bar nav a:focus-visible{color:#fff;opacity:1}
+.bar nav a[aria-current=page]{color:#ffd98a;opacity:1;text-decoration:underline;text-decoration-color:#c9a04e;text-underline-offset:6px}
+.theme-btn{color:var(--wood-ink);border-color:rgba(240,210,150,.45);background:rgba(15,8,3,.35)}
+.theme-btn:hover{background:rgba(15,8,3,.6)}
+header .search input{background:#f7eedb;border-color:#8d6a3c;color:#2e2418;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+:root[data-theme=lamplight] header .search input{background:#2c241c;color:#eee3cf;border-color:#6b5540}
+:focus-visible{outline-color:#e0a64a}
+
+header .bar{gap:16px}
+header .bar nav{gap:14px}
+header .bar nav a{font-size:.9rem;white-space:nowrap}
+header .search{min-width:220px}
+@media (max-width:1100px) and (min-width:861px){.brand{font-size:.85rem;letter-spacing:.06em}}
+/* ---------- headings: engraved serif with a brass rule ---------- */
+h1,h2{font-family:"BB Cinzel",var(--serif);letter-spacing:.03em}
+h1{font-weight:700}
+h2{font-size:1.3rem;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#c9a04e,#8a6420 40%,transparent);opacity:.7}
+.hero h1,.summary,.card h3,.feat h3{font-family:var(--serif)}
+.hero h1{font-family:"BB Cinzel",var(--serif)}
+
+/* ---------- parchment surfaces ---------- */
+.card,.feat,.panel,.note,.pack,.genre,.ac,.catitem,.reader .page,.order-list,.signin-card{
+  background-color:var(--surface);background-image:linear-gradient(180deg,rgba(255,252,242,.7),rgba(236,220,186,.35));border-color:var(--line)}
+:root[data-theme=lamplight] .card,:root[data-theme=lamplight] .feat,:root[data-theme=lamplight] .panel,:root[data-theme=lamplight] .note,
+:root[data-theme=lamplight] .pack,:root[data-theme=lamplight] .genre,:root[data-theme=lamplight] .ac,:root[data-theme=lamplight] .reader .page,
+:root[data-theme=lamplight] .order-list{background-image:none}
+.card,.feat,.panel,.pack,.genre{box-shadow:inset 0 0 0 1px rgba(255,250,235,.5),0 1px 0 rgba(120,85,40,.25),var(--shadow)}
+.card:hover,.feat:hover{border-color:#b8873f}
+.note{border-left:4px solid #c9a04e}
+.tag{background:var(--surface2);display:inline-block;margin:2px 0}
+
+/* ---------- buttons: brass ---------- */
+.btn{color:#2b1904;background:linear-gradient(180deg,#f3dc9a,#d2aa57 45%,#a77b30 55%,#dcb867);border:1px solid #7a5718;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(60,30,5,.35);text-shadow:0 1px 0 rgba(255,240,200,.5)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.07)}
+.btn[disabled]{filter:grayscale(.5)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid #b8955a;box-shadow:none;text-shadow:none}
+.search button{color:#2b1904;background:linear-gradient(180deg,#f3dc9a,#d2aa57 45%,#a77b30 55%,#dcb867);border:1px solid #7a5718}
+
+/* ---------- brass plate (generic) ---------- */
+.plate-sm{display:inline-block;padding:3px 14px;border-style:solid;border-width:0 14px;border-image:var(--brass) 0 80 fill/0 14px stretch;
+  font:700 .8rem "BB Cinzel",var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#2b1904;text-shadow:0 1px 0 rgba(255,238,195,.6);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));text-decoration:none}
+
+/* ---------- page banners (genre pages, book pages, other pages) ---------- */
+.cat-banner.photo{border:10px solid transparent;border-image:var(--walnut) 60 round;box-shadow:0 14px 30px -12px rgba(40,18,4,.6)}
+.page-banner{position:relative;display:flex;align-items:center;gap:16px;min-height:110px;margin:4px 0 20px;padding:18px 24px;border-radius:6px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,220,170,.18),rgba(0,0,0,.35)),var(--walnut) 0 50%/700px,#3a2313;box-shadow:0 12px 26px -12px rgba(40,18,4,.6)}
+.page-banner h1{margin:0}
+.page-banner .plate{font-size:clamp(1.2rem,3vw,1.8rem)}
+.page-banner p{margin:0;color:var(--wood-ink);max-width:36rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.page-banner .mock{color:#ffd59a;margin:0}
+.shelf-strip{position:relative;display:flex;align-items:flex-end;height:120px;margin:0 0 18px;border-radius:6px;overflow:hidden;text-decoration:none;
+  border:8px solid transparent;border-image:var(--walnut) 60 round;background:#1a0f07}
+.shelf-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.shelf-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,5,2,.7),rgba(10,5,2,.1) 60%)}
+.shelf-strip .plate-sm{position:relative;margin:0 0 12px 14px}
+
+/* ---------- book page ---------- */
+.panel{border-top:4px solid #c9a04e}
+.layout h1{font-family:var(--serif);font-size:2.2rem}
+
+/* ---------- reader: parchment leaf on a walnut lectern ---------- */
+.reader .page{border:14px solid transparent;border-image:var(--walnut) 60 round;border-radius:4px;
+  box-shadow:inset 0 0 40px rgba(120,80,30,.16),0 18px 36px -14px rgba(40,18,4,.55)}
+:root[data-theme=lamplight] .reader .page{box-shadow:inset 0 0 60px rgba(0,0,0,.35),0 18px 36px -14px rgba(0,0,0,.6)}
+.reader-tools button{background:var(--surface)}
+.reader h1{font-family:var(--serif)}
+
+/* ---------- pricing: brass price plates ---------- */
+.pack .price{display:inline-block;padding:2px 24px;border-style:solid;border-width:0 20px;border-image:var(--brass) 0 80 fill/0 20px stretch;
+  color:#2b1904;font-family:"BB Cinzel",var(--serif);text-shadow:0 1px 0 rgba(255,238,195,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.pack.best{border:2px solid #b8873f}
+
+/* ---------- My library ---------- */
+.order-list{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 40px;box-shadow:var(--shadow)}
+
+/* ---------- footer: walnut plinth ---------- */
+footer.site{border-top:0;color:var(--wood-muted);background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(255,220,170,.12) 4px,transparent 10px,rgba(0,0,0,.4)),var(--walnut) 0 60%/700px,#2e1a0d}
+footer.site p{max-width:60rem;margin:0 auto;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+footer.site a{color:#ffd98a}
+
+@media (max-width:860px){
+  .brand{font-size:.86rem;padding:5px 12px;border-width:0 14px;border-image-width:0 14px}
+  .bar nav{gap:12px}.bar nav a{font-size:.9rem}
+  .page-banner{flex-direction:column;align-items:flex-start;padding:16px}
+  .reader .page{border-width:8px;padding:22px 16px}
+  .shelf-strip{height:96px}
+  h2{font-size:1.15rem}
+  .layout h1{font-size:1.7rem}
+}
+@media (max-width:860px){
+  header.site{position:relative}           /* phones: don't pin a tall header over the reading area */
+  .bar nav{row-gap:4px}
+}

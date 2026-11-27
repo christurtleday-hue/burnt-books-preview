@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Burnt Books</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A catalogue of the world's books: every version, honestly labelled, with original summaries.">
+<script>try{var t=localStorage.getItem('bb-theme');if(t)document.documentElement.dataset.theme=t;var r=localStorage.getItem('bb-reader');if(r)document.documentElement.style.setProperty('--reader-size',r+'px')}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bookcase.css">
+<link rel="stylesheet" href="css/theme-wood.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div class="preview-banner" role="note">Preview build: not live, purchases disabled.</div>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#/"><span class="ember" aria-hidden="true"></span>The Burnt Books</a>
+    <div class="search" id="head-search"></div>
+    <nav aria-label="Main">
+      <a href="#/genres">All genres</a>
+      <a href="#/browse">Browse</a>
+      <a href="#/pricing">Read packs</a>
+      <a href="#/about">Sources</a>
+      <a href="#/account" id="acct">Sign in (demo)</a>
+      <button class="theme-btn" id="theme" type="button"></button>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="site">
+  <p>MVP template. Public-domain texts from Project Gutenberg; metadata from Wikidata (CC0) and Open Library (CC0). Summaries are original to The Burnt Books. Covers and shelf scenes are generated artwork, not the books' real covers or real photographs. Payments are not live.</p>
+</footer>
+<script src="js/catalog.js"></script>
+<script src="js/search.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
