@@ -1169,7 +1169,7 @@
       <div class="note"><span class="proposal">Proposal</span> The figures below are proposed for Chris to review. They are not live. The application form on this preview is <b>disabled and stores nothing</b>.</div>
       <h2>Proposed annual site licence (Australian dollars)</h2>
       <p>Priced by enrolled student numbers. Verified students and staff get <b>unlimited public-domain reads</b> and <b>unlimited Long Story Short</b> included. Journals &amp; Research is <b>free</b> for the school. The Adult room is permanently off. Author-published books are not automatically included unless the author opts in.</p>
-      <div class="tier-grid">${tiers.map(t => `<div class="tier"><div class="proposal">Proposal</div><div class="price">A$${t.annual}<span class="muted"> / year</span></div><div class="who"><b>${esc(t.name)}</b> · ${esc(t.students)} students</div><p>${esc(t.note || '')}</p></div>`).join('')}</div>
+      <div class="tier-grid">${tiers.map(t => `<div class="tier"><div class="proposal">Proposal</div><div class="price">A$${Number(t.annual).toLocaleString("en-AU")}<span class="muted"> / year</span></div><div class="who"><b>${esc(t.name)}</b> · ${esc(t.students)} students</div><p>${esc(t.note || '')}</p></div>`).join('')}</div>
       <h2>How verification would work</h2>
       <ol class="steps">
         <li>The contact submits this form from an <b>official school-domain email</b> (not a personal Gmail or similar).</li>
@@ -1246,7 +1246,7 @@
       <div class="note"><b>Fan fiction is always free to read.</b> Paid reads never apply to fan fiction based on someone else's copyrighted work, because charging for it is a legal risk. Authors must declare fan fiction when they submit it. Publishing fan fiction still costs the standard author fee, the same as any other book.</div>
       <div class="note">Before launch: pack expiry and refund terms must follow Australian Consumer Law (see the plan Page). Prices include GST once registered.</div>
       <h2>Schools <span class="proposal">Proposal</span></h2>
-      <p>Registered schools would pay a flat annual site licence by enrolment, with unlimited public-domain reads and Long Story Short for verified students and staff, and Journals &amp; Research included free. The Adult room stays off. <a href="#/schools">See the Schools page</a> for the proposed tiers (from A$39 a year for a registered homeschool to A$1,299 for a large campus) and the verification process. Nothing is live in this preview.</p>
+      <p>Registered schools would pay a flat annual site licence by enrolment, with unlimited public-domain reads and Long Story Short for verified students and staff, and Journals &amp; Research included free. The Adult room stays off. <a href="#/schools">See the Schools page</a> for the proposed tiers (from A$59 a year for a registered homeschool to A$1,799 for a large campus) and the verification process. Nothing is live in this preview.</p>
       <h2>Journals &amp; Research <span class="proposal">Proposal</span></h2>
       <p>Browsing metadata and following official open-access links is free for everyone. Verified schools get research free. If we later host a CC BY, CC BY-SA, CC0 or public-domain full text, a suggested public price is <b>A$0.20</b> a read. NC, ND and other non-redistributable licences stay link-out only and free. <a href="#/research">Open the research room</a>.</p>`;
     app.querySelectorAll('.pack-buy').forEach(b => b.addEventListener('click', () => openPurchase({
