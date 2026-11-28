@@ -299,3 +299,7 @@ dl.meta dt{color:var(--muted)}dl.meta dd{margin:0}
 /* Verification steps */
 .steps{padding-left:1.2rem}
 .steps li{margin:.4rem 0}
+/* compact version display (replaces the long versions column) */
+.version-summary{margin:18px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.95rem;line-height:1.5}
+.version-summary .version-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.version-summary .version-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

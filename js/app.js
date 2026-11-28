@@ -586,7 +586,7 @@
     const groups = uniq(shelfCats.map(c => c.group));
     const subs = id => cats.filter(s => s.parent === id).sort((a, b) => a.order - b.order);
     const subLinks = id => subs(id).map(s => `<a class="tag" href="#/category/${s.id}">${esc(s.name)} <span class="muted">${s.count}</span></a>`).join(' ');
-    app.innerHTML = `${banner('All genres', `${shelfCats.length} genre shelves and ${cats.filter(c => !c.shelf).length} more subgenres. Imported books are sorted automatically from their Project Gutenberg subjects and bookshelves, so one book can sit in several genres.`)}
+    app.innerHTML = `${banner('All genres', `${shelfCats.length} genre shelves and ${cats.filter(c => !c.shelf).length} more subgenres. Imported books are sorted automatically from their catalogue subjects and bookshelves, so one book can sit in several genres.`)}
       ${adultSwitch()}
       ${groups.map(g => `<h2>${esc(g)}</h2><div class="genre-grid">${shelfCats.filter(c => c.group === g).map(c => `
         <div class="genre${locked(c) ? ' locked' : ''}">
@@ -733,7 +733,7 @@
   }
   function lssKind(w) {
     if (w.free || (w.categories || []).includes('fan-fiction')) return 'fanfic';
-    const pd = (w.versions || []).some(v => /public domain/i.test((v.rights && v.rights.US) || '') || /Project Gutenberg/i.test((v.source && v.source.name) || ''));
+    const pd = (w.versions || []).some(v => /public domain/i.test((v.rights && v.rights.US) || '') || /Project Gutenberg|originally digitised by volunteers/i.test((v.source && v.source.name) || ''));
     if (w.imported || pd) return 'pd';
     return 'author';
   }
@@ -797,18 +797,25 @@
       ${row('Publisher', esc(pub.publisher || 'Unknown'), true)}
       ${pub.place ? row('Place of publication', esc(pub.place), false) : ''}
       ${pub.identifier ? row('Identifier', esc(pub.identifier), false) : ''}
-      ${row('This edition / version', esc(editions.join('; ') || 'Unknown'), true)}
       ${row('Series', esc(series), false)}
       <dt>Era</dt><dd><a href="#/browse?era=${encodeURIComponent(w.era)}">${esc(w.era)}</a></dd>
       <dt>Categories</dt><dd>${(w.categories || []).map(c => `<a class="tag" href="#/category/${c}">${esc((catById[c] || {}).name || c)}</a>`).join(' ') || 'Unknown'}</dd>
       <dt>Subjects</dt><dd>${(w.subjects || []).map(s => `<a class="tag" href="#/browse?subject=${encodeURIComponent(s)}">${esc(s)}</a>`).join(' ') || 'Unknown'}</dd>
       <dt>Languages of editions</dt><dd>${esc((w.languages || []).join(', ') || 'Unknown')}</dd>
-      <dt>Source and licence</dt><dd>${(w.versions || []).map(v => {
-        const s = v.source || {};
-        const lic = s.licence || (v.rights && ('US: ' + v.rights.US)) || 'See sources';
-        return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || 'Source')}</a> — ${esc(lic)}` : esc((s.name || 'Source') + ' — ' + lic);
-      }).join('<br>') || 'Unknown'}</dd>
+      <dt>Text</dt><dd>${(w.versions || []).some(v => v.text) ? 'Complete, hosted here' : 'Not hosted yet'}</dd>
     </dl>`;
+  }
+
+  // Compact, verified version display: which edition this is, and how many versions are known.
+  function versionSummaryHTML(w, kind) {
+    const hosted = (w.versions || []).filter(v => v.text);
+    const total = Math.max(w.versionCount || (w.versions || []).length, hosted.length);
+    const line = v => esc(v.editionLine || v.title || 'Edition');
+    if (!hosted.length) return `<div class="version-summary"><b>Versions:</b> ${total > 1 ? `${total} known versions` : 'Only one version known'}. None is hosted yet.</div>`;
+    if (total <= 1) return `<div class="version-summary"><b>Only one version known.</b> <span class="muted">${line(hosted[0])}</span></div>`;
+    if (hosted.length === 1) return `<div class="version-summary"><b>Edition:</b> ${line(hosted[0])}, one of ${total} known versions.</div>`;
+    return `<div class="version-summary"><b>Editions hosted here</b> <span class="muted">(${hosted.length} of ${total} known versions)</span>
+      <ul class="version-list">${hosted.map(v => `<li><span>${line(v)}</span> ${hostedReadCTA(w, v, kind, false)}</li>`).join('')}</ul></div>`;
   }
 
   async function work(id) {
@@ -866,8 +873,7 @@
           ${!pendingSummary && s.keyPoints && s.keyPoints.length ? `<div class="summary"><ul>${s.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}</ul>${s.takeaway ? `<p class="takeaway">${esc(s.takeaway)}</p>` : ''}${s.versionNote ? `<div class="note"><b>About the versions:</b> ${esc(s.versionNote)}</div>` : ''}</div>` : ''}
           ${w.speculation ? `<div class="speculation"><h2>Speculation</h2><p>${esc(w.speculation)}</p></div>` : ''}
           ${firstText ? hostedReadCTA(w, firstText, kind, true) : sourceCtaHTML(w)}
-          <h2>Versions (${(w.versions || []).length})</h2>
-          <table><thead><tr><th>Type</th><th>Version</th><th></th></tr></thead><tbody>${versions}</tbody></table>
+          ${versionSummaryHTML(w, kind)}
           <h2>Sources and licences</h2>
           <table><tbody>${(w.sources || []).map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</td><td class="muted">${esc(x.use || '')}</td><td>${esc(x.licence)}</td></tr>`).join('')}</tbody></table>
         </div>
@@ -943,7 +949,8 @@
       });
     };
 
-    fetch('lss/' + encodeURIComponent(w.id) + '.json').then(r => r.ok ? r.json() : null).then(data => {
+    const lssKnown = Array.isArray(C.lssReady) ? C.lssReady.includes(w.id) : true;
+    (lssKnown ? fetch('lss/' + encodeURIComponent(w.id) + '.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).then(data => {
       if (data && data.status === 'ready' && data.lss) renderReadyLss(data);
       else {
         const teaser = (data && data.teaser) || (!pendingSummary && s.short) || metadataTeaser(w);
@@ -965,6 +972,18 @@
   }
 
   const PAGE = 16000;
+  // Hosted texts are stored gzipped (texts/pgN.txt.gz) to stay well inside GitHub Pages limits.
+  async function fetchText(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const buf = new Uint8Array(await r.arrayBuffer());
+    if (buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('this browser cannot open compressed texts; please update it');
+      const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(stream).text();
+    }
+    return new TextDecoder('utf-8').decode(buf);
+  }
   const textCache = {};
   function cleanText(raw) {
     let t = raw.replace(/\r\n/g, '\n');
@@ -1003,7 +1022,7 @@
     }
     app.innerHTML = '<p class="muted">Loading text…</p>';
     if (!textCache[v.text]) {
-      try { const r = await fetch(v.text); if (!r.ok) throw new Error(r.status); textCache[v.text] = cleanText(await r.text()); }
+      try { textCache[v.text] = cleanText(await fetchText(v.text)); }
       catch (err) {
         const s = sourceInfo(v) || bestSource(w);
         app.innerHTML = `${back}<h1>Could not load the text</h1>
@@ -1029,7 +1048,7 @@
         <div class="reader-tools" aria-label="Reading settings"><span class="muted" style="font-size:.85rem">Text size</span><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Larger text">A+</button></div></div>
       <h1 style="font-size:1.9rem">${esc(v.title)}</h1>
       <p class="muted">${esc((v.contributors || []).join('; '))} · ${esc(v.year)} · <span class="lbl ${esc(v.label)}">${esc(v.label)}</span> ${conf(v.confidence || w.confidence)}</p>
-      <div class="note">${credit} Text derived from <a href="${esc(v.source && v.source.url || '')}" target="_blank" rel="noopener">${esc((v.source && v.source.name) || 'the source')}</a>. US: ${esc((v.rights && v.rights.US) || 'Unknown')}. AU: ${esc((v.rights && v.rights.AU) || 'Unknown')}.</div>
+      <div class="note">${credit} ${esc((v.source && v.source.name) || 'Public domain text, originally digitised by volunteers')}.${v.editionLine ? ' ' + esc(v.editionLine) + '.' : ''} US: ${esc((v.rights && v.rights.US) || 'Unknown')}. AU: ${esc((v.rights && v.rights.AU) || 'Unknown')}.</div>
       ${nav}<article class="page"><pre>${esc(body.slice(start, end)).replace(/(^|[\s(“"'])_([^_\n]{1,80})_(?=[\s.,;:!?)”"']|$)/gm, "$1<em>$2</em>")}</pre></article>${nav}</div>`;
     app.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => {
       const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reader-size')) || 21;
@@ -1310,7 +1329,7 @@
   function about() {
     app.innerHTML = `${banner('Sources and licences', 'Where every record and text comes from, and how it may be used.')}
       <table><thead><tr><th>Source</th><th>What we use</th><th>Licence</th></tr></thead><tbody>
-      <tr><td><a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a></td><td>Public-domain texts (body text only, fetched from PG mirrors); subjects and bookshelves for categories</td><td>Public domain in the USA. We remove the PG header, licence and trademark and credit the eBook number.</td></tr>
+      <tr><td>Volunteer-digitised public-domain texts</td><td>Complete public-domain texts hosted here (body text only; transcriber headers, footers and licences removed). Credit: public domain text, originally digitised by volunteers. Subjects and shelves for categorisation also come from the same public-domain catalogue</td><td>Public domain under the AU/EU life+70 rule and in the USA. The original transcriber's header, licence and trademark are removed.</td></tr>
       <tr><td><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></td><td>Identifiers, dates, languages, collection and series links</td><td>CC0 1.0</td></tr>
       <tr><td><a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></td><td>Work records and edition counts</td><td>CC0 (data)</td></tr>
       <tr><td>The Burnt Books</td><td>Summaries, key points, confidence labels, generated covers</td><td>Original</td></tr>
