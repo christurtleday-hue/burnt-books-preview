@@ -1,0 +1,1093 @@
+{
+  "asOfYear": 2026,
+  "disclaimer": "This is a practical catalogue filter, not legal advice. National terms, transitional rules, wartime extensions, formalities, restoration, and the rule of the shorter term are simplified or omitted. Terms and country assignments must be reviewed by a qualified lawyer before launch, and this file should be dated and updated when laws change.",
+  "method": {
+    "lifePlus": "A work is treated as public domain under a life+N rule in year Y if every relevant creator's death year is on or before Y-N-1. Terms are treated as expiring at the end of the calendar year. Relevant creators are authors, plus translators when the version is a translation or names a translator. Example: in 2026, life+70 means a death year on or before 1955.",
+    "unknownDeath": "If a relevant creator's death year is unknown, the version is treated as public domain only when there is evidence it was published in or before 1900. Otherwise it is marked rights unverified and is kept out of the public catalogue.",
+    "anonymous": "Works with no personal author or translator use the same publication-year evidence. A known later publication year is not enough, on its own, to keep an undated-author work in the public catalogue.",
+    "us": "The US published-work test is publication in or before 1930 (i.e. before 1931). If no publication year is on file but every relevant creator died in 1930 or earlier, the work is also treated as US public domain: a lifetime publication would then have occurred by 1930. A late first publication after 1930 of such a work is possible but uncommon; those cases should be reviewed. If the author died after 1930 and no publication year is on file, US status is unverified under the mechanical test (a few well-known dates are supplied in data/curated/publication-years.json). A Project Gutenberg 'Copyrighted' flag excludes the item. Gutenberg's own US-PD status is recorded as a note and is not used as a substitute for a publication year.",
+    "hostedTexts": "The full text is only hosted when the version is public domain under both the Australian life+70 rule and the US published-work (or unpublished life+70) rule. A work that is public domain only in a shorter-term country is listed, not hosted.",
+    "defaultCatalogue": "Until the reader chooses a country, the catalogue lists only the strict common set: works that appear to be public domain in Australia, the United States and the European Union (life+70 and the US published-before-1931 test). Some EU states have longer transitional terms (for example Spain life+80 for earlier deaths); those are applied when that country is selected, not in the default set."
+  },
+  "unknownDeathPublicationCutoff": 1900,
+  "groups": [
+    {
+      "id": "life+50",
+      "name": "Life plus 50 years",
+      "termYears": 50,
+      "pdIfDeathOnOrBefore": 1975,
+      "anonymousPublicationOnOrBefore": 1975,
+      "description": "The Berne Convention minimum. A work is treated as public domain in 2026 if every relevant creator died in 1975 or earlier (term expired 31 Dec 2025).",
+      "sources": [
+        {
+          "title": "Berne Convention for the Protection of Literary and Artistic Works, Art. 7",
+          "url": "https://www.wipo.int/treaties/en/ip/berne/"
+        },
+        {
+          "title": "Intellectual Property Office of New Zealand, Duration of copyright (life+50 for literary works)",
+          "url": "https://www.iponz.govt.nz/get-ip/copyright/duration/"
+        }
+      ]
+    },
+    {
+      "id": "life+60",
+      "name": "Life plus 60 years",
+      "termYears": 60,
+      "pdIfDeathOnOrBefore": 1965,
+      "anonymousPublicationOnOrBefore": 1965,
+      "description": "Used in India and some other countries. In 2026, public domain if every relevant creator died in 1965 or earlier.",
+      "sources": [
+        {
+          "title": "India Copyright Act 1957, s.22 (copyright.gov.in)",
+          "url": "https://copyright.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "life+70",
+      "name": "Life plus 70 years",
+      "termYears": 70,
+      "pdIfDeathOnOrBefore": 1955,
+      "anonymousPublicationOnOrBefore": 1955,
+      "description": "The term in Australia, the EU (Directive 2006/116/EC), the UK, and many other countries, and for unpublished US works. In 2026, public domain if every relevant creator died in 1955 or earlier.",
+      "sources": [
+        {
+          "title": "Australian Copyright Act 1968 (Cth) s.33",
+          "url": "https://www.legislation.gov.au/C1968A00063/latest/text"
+        },
+        {
+          "title": "EU Directive 2006/116/EC on the term of protection of copyright",
+          "url": "https://eur-lex.europa.eu/eli/dir/2006/116/oj"
+        },
+        {
+          "title": "UK Copyright, Designs and Patents Act 1988 s.12",
+          "url": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+        },
+        {
+          "title": "Canada Copyright Act s.6",
+          "url": "https://laws-lois.justice.gc.ca/eng/acts/c-42/section-6.html"
+        },
+        {
+          "title": "US 17 U.S.C. § 302 (unpublished / post-1977 works, life+70)",
+          "url": "https://www.law.cornell.edu/uscode/text/17/302"
+        }
+      ]
+    },
+    {
+      "id": "life+75",
+      "name": "Life plus 75 years",
+      "termYears": 75,
+      "pdIfDeathOnOrBefore": 1950,
+      "anonymousPublicationOnOrBefore": 1950,
+      "description": "Used in a small number of countries including Guatemala, Honduras, Samoa, and Saint Vincent and the Grenadines. In 2026, public domain if every relevant creator died in 1950 or earlier.",
+      "sources": [
+        {
+          "title": "WIPO Lex national legislation (see each country entry)",
+          "url": "https://www.wipo.int/wipolex/en/"
+        }
+      ]
+    },
+    {
+      "id": "life+80",
+      "name": "Life plus 80 years",
+      "termYears": 80,
+      "pdIfDeathOnOrBefore": 1945,
+      "anonymousPublicationOnOrBefore": 1945,
+      "description": "Colombia and Equatorial Guinea, and Spain for authors who died before 7 December 1987. In 2026, public domain if every relevant creator died in 1945 or earlier.",
+      "sources": [
+        {
+          "title": "Colombia Ley 23 de 1982 Art. 21 (WIPO Lex)",
+          "url": "https://www.wipo.int/wipolex/en/legislation/details/1438"
+        }
+      ]
+    },
+    {
+      "id": "life+95",
+      "name": "Life plus 95 years",
+      "termYears": 95,
+      "pdIfDeathOnOrBefore": 1930,
+      "anonymousPublicationOnOrBefore": 1930,
+      "description": "Jamaica, for authors who died in 1962 or later. In 2026, public domain under a flat life+95 test if every relevant creator died in 1930 or earlier. (Earlier Jamaican deaths may in fact be life+50; the flat test is conservative.)",
+      "sources": [
+        {
+          "title": "Jamaica Intellectual Property Office / Copyright Act (as amended)",
+          "url": "https://www.jipo.gov.jm/"
+        }
+      ]
+    },
+    {
+      "id": "life+100",
+      "name": "Life plus 100 years",
+      "termYears": 100,
+      "pdIfDeathOnOrBefore": 1925,
+      "anonymousPublicationOnOrBefore": 1925,
+      "description": "Mexico, currently the longest general term. In 2026, public domain if every relevant creator died in 1925 or earlier, and only where the 2003 extension applied; works already in the Mexican public domain before that extension stayed in the public domain.",
+      "sources": [
+        {
+          "title": "Mexico Ley Federal del Derecho de Autor Art. 29",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "name": "United States (published-work rule)",
+      "termYears": null,
+      "pdIfPublishedOnOrBefore": 1930,
+      "publishedBefore": 1931,
+      "unpublishedGroup": "life+70",
+      "description": "In 2026, a work published in 1930 or earlier is treated as public domain in the United States (the 95-year term for the 1929–1977 cohort: a 1930 publication expired 31 Dec 2025). If no publication year is on file and every relevant creator died in 1930 or earlier, the same result is applied (lifetime publication would have been by 1930). Unpublished works follow life+70. This is a mechanical rule and does not model notice, renewal, or restoration (including URAA) exceptions.",
+      "sources": [
+        {
+          "title": "17 U.S.C. §§ 302–304",
+          "url": "https://www.law.cornell.edu/uscode/text/17/304"
+        },
+        {
+          "title": "US Copyright Office Circular 15a, Duration of Copyright",
+          "url": "https://www.copyright.gov/circs/circ15a.pdf"
+        },
+        {
+          "title": "Cornell Copyright Information Center, copyright term and the public domain",
+          "url": "https://copyright.cornell.edu/publicdomain"
+        }
+      ]
+    }
+  ],
+  "defaultCatalogue": {
+    "id": "strict",
+    "requiresGroups": [
+      "life+70",
+      "us"
+    ],
+    "label": "Not sure yet (strictest: Australia, US and EU)",
+    "description": "Only works that appear to be public domain in Australia (life+70), the United States (published in 1930 or earlier, or unpublished life+70), and the EU standard term (life+70)."
+  },
+  "countries": [
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "group": "life+50"
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "group": "life+70"
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "group": "life+50"
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "group": "life+70"
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "group": "life+70"
+    },
+    {
+      "code": "AI",
+      "name": "Anguilla",
+      "group": "life+50"
+    },
+    {
+      "code": "AG",
+      "name": "Antigua and Barbuda",
+      "group": "life+50"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "group": "life+70"
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "group": "life+70"
+    },
+    {
+      "code": "AW",
+      "name": "Aruba",
+      "group": "life+50"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "group": "life+70",
+      "note": "Copyright Act 1968 (Cth) s.33, life+70 since 2005. Terms expire at the end of the calendar year.",
+      "source": "https://www.legislation.gov.au/C1968A00063/latest/text"
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "group": "life+70"
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "group": "life+70"
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "group": "life+50"
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "group": "life+60",
+      "note": "Generally life+60 or publication+60."
+    },
+    {
+      "code": "BB",
+      "name": "Barbados",
+      "group": "life+50"
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "group": "life+50"
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "group": "life+70"
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "group": "life+50"
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "group": "life+50"
+    },
+    {
+      "code": "BM",
+      "name": "Bermuda",
+      "group": "life+50"
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "group": "life+50"
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "group": "life+50"
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "group": "life+70"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "group": "life+70"
+    },
+    {
+      "code": "VG",
+      "name": "British Virgin Islands",
+      "group": "life+70"
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "group": "life+50"
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "group": "life+70"
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "group": "life+70"
+    },
+    {
+      "code": "BI",
+      "name": "Burundi",
+      "group": "life+50"
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "group": "life+50"
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "group": "life+50"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "group": "life+70",
+      "note": "Copyright Act s.6, extended from life+50 to life+70 in 2022 (in force 30 Dec 2022). Works already in the public domain on 31 Dec 2021 were not revived.",
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/c-42/section-6.html"
+    },
+    {
+      "code": "CV",
+      "name": "Cape Verde",
+      "group": "life+50"
+    },
+    {
+      "code": "KY",
+      "name": "Cayman Islands",
+      "group": "life+70"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "group": "life+70"
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "group": "life+50",
+      "note": "Mainland China, citizens' works. Hong Kong and Macau are listed separately (also life+50)."
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "group": "life+80",
+      "note": "Ley 23 de 1982 Art. 21 (and later amendments): life+80.",
+      "source": "https://www.wipo.int/wipolex/en/legislation/details/1438"
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "group": "life+70"
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "group": "life+70"
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "group": "life+50"
+    },
+    {
+      "code": "CW",
+      "name": "Curaçao",
+      "group": "life+50"
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "group": "life+70"
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "group": "life+70"
+    },
+    {
+      "code": "CI",
+      "name": "Côte d'Ivoire",
+      "group": "life+70",
+      "note": "Current law (Art. 45) is life+70. Older secondary sources often listed Côte d'Ivoire as life+99; this catalogue uses the current figure and flags the discrepancy for legal review.",
+      "source": "https://www.wipo.int/wipolex/en/legislation/details/21956"
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "group": "life+70"
+    },
+    {
+      "code": "DJ",
+      "name": "Djibouti",
+      "group": "life+50"
+    },
+    {
+      "code": "DM",
+      "name": "Dominica",
+      "group": "life+70"
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "group": "life+70"
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "group": "life+70"
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "group": "life+50"
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "group": "life+70"
+    },
+    {
+      "code": "GQ",
+      "name": "Equatorial Guinea",
+      "group": "life+80",
+      "note": "Additional expiration rules in Art. 38 may apply; review before relying on this figure."
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "group": "life+70"
+    },
+    {
+      "code": "SZ",
+      "name": "Eswatini",
+      "group": "life+50"
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "group": "life+50"
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "group": "life+50"
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "group": "life+70"
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "group": "life+70",
+      "note": "Code de la propriété intellectuelle Arts. L123-1 and L123-2 (life+70). France also has wartime extensions for some works; those are not modelled here."
+    },
+    {
+      "code": "GM",
+      "name": "Gambia",
+      "group": "life+50"
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "group": "life+70"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "group": "life+70"
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "group": "life+70"
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "group": "life+70"
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "group": "life+75",
+      "note": "Art. 43."
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "group": "life+50"
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "group": "life+75"
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "group": "life+50"
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "group": "life+70"
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "group": "life+70"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "group": "life+60",
+      "note": "Copyright Act 1957 s.22: 60 years from the beginning of the calendar year following the year of the author's death (often described as life+60).",
+      "source": "https://copyright.gov.in/"
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "group": "life+70",
+      "note": "Extended to life+70."
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "group": "life+50"
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "group": "life+50"
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "group": "life+70"
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "group": "life+70"
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "group": "life+70"
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "group": "life+95",
+      "note": "Life+95 for authors who died in 1962 or later; life+50 for authors who died before 1962. This catalogue applies life+95, which is the stricter current term for later deaths.",
+      "source": "https://www.jipo.gov.jm/"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "group": "life+70",
+      "note": "Copyright Act Art. 51(2), life+70."
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "group": "life+50"
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "group": "life+50"
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "group": "life+50"
+    },
+    {
+      "code": "KI",
+      "name": "Kiribati",
+      "group": "life+50"
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "group": "life+50"
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "group": "life+50"
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "group": "life+70"
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "group": "life+50"
+    },
+    {
+      "code": "LS",
+      "name": "Lesotho",
+      "group": "life+50"
+    },
+    {
+      "code": "LR",
+      "name": "Liberia",
+      "group": "life+50"
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "group": "life+70"
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "group": "life+70"
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "group": "life+70"
+    },
+    {
+      "code": "MO",
+      "name": "Macau",
+      "group": "life+50"
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "group": "life+70"
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "group": "life+50"
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "group": "life+50"
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "group": "life+50"
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "group": "life+50"
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "group": "life+70"
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "group": "life+50"
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "group": "life+100",
+      "note": "Ley Federal del Derecho de Autor Art. 29: economic rights last for the life of the author plus 100 years (reform of 23 July 2003). Extensions did not revive works already in the public domain.",
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+    },
+    {
+      "code": "FM",
+      "name": "Micronesia",
+      "group": "life+50"
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "group": "life+70"
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "group": "life+50"
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "group": "life+50"
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "group": "life+70"
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "group": "life+50"
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "group": "life+70"
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "group": "life+50"
+    },
+    {
+      "code": "NR",
+      "name": "Nauru",
+      "group": "life+50"
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "group": "life+50"
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "group": "life+70"
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "group": "life+50",
+      "note": "Still life+50 for literary works as stated by IPONZ in 2026. CPTPP-related extension to life+70 has been discussed; this file should be reviewed before launch if the law changes.",
+      "source": "https://www.iponz.govt.nz/get-ip/copyright/duration/"
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "group": "life+70"
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "group": "life+50"
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "group": "life+70",
+      "note": "Copyright Act 2022, generally life+70 for literary, musical or artistic works other than photographs."
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "group": "life+50"
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "group": "life+70"
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "group": "life+70"
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "group": "life+70"
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "group": "life+50"
+    },
+    {
+      "code": "PW",
+      "name": "Palau",
+      "group": "life+50"
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "group": "life+70"
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "group": "life+50"
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "group": "life+70"
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "group": "life+70"
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "group": "life+50"
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "group": "life+70"
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "group": "life+70"
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "group": "life+50"
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "group": "life+70"
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "group": "life+70",
+      "note": "Generally life+70; some WWII-related works have a longer term (life+74). Not modelled in full."
+    },
+    {
+      "code": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "group": "life+75",
+      "note": "Literary, dramatic, musical or artistic works."
+    },
+    {
+      "code": "WS",
+      "name": "Samoa",
+      "group": "life+75"
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "group": "life+50"
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "group": "life+70"
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "group": "life+70"
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "group": "life+50"
+    },
+    {
+      "code": "SL",
+      "name": "Sierra Leone",
+      "group": "life+50"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "group": "life+70",
+      "note": "Life+70 (except some posthumous works)."
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "group": "life+70"
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "group": "life+70"
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "group": "life+50"
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "group": "life+50",
+      "note": "Literary or musical works, or artistic works other than photographs."
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "group": "life+70",
+      "note": "Copyright Act Art. 39, life+70 (amended 2011)."
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "group": "life+80",
+      "note": "Harmonised EU term is life+70 for authors who died on or after 7 December 1987, but authors who died before that date remain under life+80. This catalogue applies life+80 for Spain so older works are not shown as available there too early.",
+      "source": "https://www.boe.es/eli/es/l/1996/04/12/1"
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "group": "life+70"
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "group": "life+50"
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "group": "life+50"
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "group": "life+70"
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "group": "life+70",
+      "note": "Life+70 from 1 July 1993, non-retroactive in some cases."
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "group": "life+50"
+    },
+    {
+      "code": "ST",
+      "name": "São Tomé and Príncipe",
+      "group": "life+70"
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "group": "life+50"
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "group": "life+50"
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "group": "life+50"
+    },
+    {
+      "code": "TL",
+      "name": "Timor-Leste",
+      "group": "life+50"
+    },
+    {
+      "code": "TG",
+      "name": "Togo",
+      "group": "life+50"
+    },
+    {
+      "code": "TO",
+      "name": "Tonga",
+      "group": "life+50"
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "group": "life+50"
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "group": "life+50"
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "group": "life+70"
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "group": "life+50"
+    },
+    {
+      "code": "TV",
+      "name": "Tuvalu",
+      "group": "life+50"
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "group": "life+50"
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "group": "life+70"
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "group": "life+50"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "group": "life+70",
+      "note": "CDPA 1988 s.12; life+70, aligned with the EU term directive as retained/UK law.",
+      "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "group": "us",
+      "note": "For published works, a mechanical rule is used: in 2026, publication before 1931 (i.e. in 1930 or earlier) is treated as public domain (95 years from publication for the 1929–1977 cohort; 1930+95 expires 31 Dec 2025). Unpublished works follow life+70. Project Gutenberg's own US-PD determination may also include some later works that failed formalities; those are not automatically treated as US PD by this mechanical test.",
+      "source": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "group": "life+70"
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "group": "life+70"
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "group": "life+50"
+    },
+    {
+      "code": "VA",
+      "name": "Vatican City",
+      "group": "life+70"
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "group": "life+60",
+      "note": "Ley sobre el Derecho de Autor Art. 25."
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "group": "life+50"
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "group": "life+50"
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "group": "life+50"
+    }
+  ],
+  "inventorySource": {
+    "title": "Country-to-term inventory was cross-checked against the Wikipedia 'List of copyright duration by country' (retrieved 28 Nov 2026) and then keyed to official or WIPO Lex sources for the main groups and for Australia, the US, the EU, the UK, Canada, New Zealand, Mexico, Colombia, India and Côte d'Ivoire. Wikipedia is not an authority; every assignment needs legal review before launch.",
+    "url": "https://en.wikipedia.org/wiki/List_of_copyright_duration_by_country"
+  }
+}

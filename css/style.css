@@ -220,3 +220,82 @@ dl.meta dt{color:var(--muted)}dl.meta dd{margin:0}
 .m-modern .ct{font-size:.78rem}.m-blueprint .ct{font-size:.72rem}
 .cover.sm.m-stone .ct{font-size:.64rem;letter-spacing:.03em}
 
+
+/* Rooms / area entry points on the homepage */
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:8px 0 32px}
+.area-card{position:relative;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;background:var(--card,rgba(0,0,0,.12));box-shadow:0 2px 10px rgba(0,0,0,.18);min-height:100%}
+.area-card img{width:100%;height:132px;object-fit:cover;display:block}
+.area-card .gplate{position:absolute;top:88px;left:12px;right:12px}
+.area-card .abody{padding:28px 14px 14px}
+.area-card .abody p{margin:.2rem 0 0;font-size:.88rem;line-height:1.4}
+.area-card .muted{font-size:.8rem}
+.area-card.locked{filter:saturate(.7)}
+.area-card.kids{box-shadow:0 2px 12px rgba(180,110,40,.2)}
+.room-banner{position:relative;border-radius:8px;overflow:hidden;margin:0 0 20px;min-height:160px}
+.room-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room-banner .rb-text{position:relative;padding:28px 24px;background:linear-gradient(90deg,rgba(20,10,0,.72),rgba(20,10,0,.2));color:#f7ead4}
+.room-banner h1{margin:0 0 .4rem;font-size:clamp(1.6rem,4vw,2.4rem)}
+.room-banner p{margin:0;max-width:40rem}
+.room.kids{--kids-wash:rgba(255,236,200,.14)}
+.room.kids .room-banner .rb-text{background:linear-gradient(90deg,rgba(80,40,10,.55),rgba(80,40,10,.12))}
+.room.kids .bookcase{box-shadow:0 0 0 6px rgba(232,186,110,.18)}
+.details{margin:0}
+.details dt{font-weight:650;margin-top:.7rem;font-size:.8rem;letter-spacing:.02em;text-transform:uppercase;opacity:.8}
+.details dd{margin:.15rem 0 0}
+.speculation{margin:1.2rem 0;padding:12px 14px;border-left:3px solid #c4a05a;background:rgba(196,160,90,.1);border-radius:0 6px 6px 0}
+.speculation h2{margin:0 0 .4rem;font-size:1.05rem}
+.speculation p{margin:0}
+
+/* Work page: synopsis, details, Long Story Short tab, mock checkout */
+.work-tabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:1rem 0 1.2rem;border-bottom:1px solid rgba(127,90,40,.35);padding-bottom:8px}
+.work-tabs[role=tablist]{gap:4px}
+.work-tabs button[role=tab]{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:6px 4px;margin-bottom:-9px;font:inherit;font-weight:650;cursor:pointer;color:inherit}
+.work-tabs button[role=tab][aria-selected=true]{border-bottom-color:var(--wood-brass,#c4a05a)}
+.tab-price{font-size:.85rem;opacity:.8}
+.synopsis h2,.lss-panel h2{font-size:1.15rem;margin:0 0 .4rem}
+.synopsis p{margin:0 0 .6rem;max-width:40rem}
+.spoiler-gate{max-width:40rem;padding:16px 18px;border:1px solid rgba(160,80,40,.45);border-radius:8px;background:rgba(120,40,20,.08)}
+.spoiler-gate p{margin:0 0 .8rem}
+.lss-body{max-width:40rem;line-height:1.7}
+.lss-body p{margin:0 0 1em}
+.lss-soon{max-width:40rem}
+.purchase-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55)}
+.purchase-modal[hidden]{display:none}
+.purchase-card{max-width:28rem;width:100%;background:var(--paper,#f4ead2);color:var(--ink,#2a1a0a);padding:22px 24px;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.purchase-card h2{margin:0 0 .5rem}
+.purchase-card .price{font-size:1.6rem;font-weight:700;margin:.2rem 0 .8rem}
+.purchase-card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* Country / rights selector */
+.country-sel{display:flex;flex-direction:column;gap:2px;font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.country-sel select{text-transform:none;letter-spacing:0;font-weight:600;font-size:.85rem;padding:6px 10px;min-width:12rem;max-width:16rem}
+@media (max-width:860px){.country-sel{flex-basis:100%}.country-sel select{max-width:none;width:100%}}
+
+/* School application */
+.school-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:1.2rem 0;max-width:52rem}
+.school-form .full{grid-column:1/-1}
+.school-form label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:650}
+.school-form label span.hint{font-weight:500;color:var(--muted);font-size:.8rem}
+.school-form input,.school-form select,.school-form textarea{width:100%}
+.school-form[aria-disabled=true] input,.school-form[aria-disabled=true] select,.school-form[aria-disabled=true] textarea,.school-form[aria-disabled=true] button[type=submit]{opacity:.7;cursor:not-allowed}
+@media (max-width:700px){.school-form{grid-template-columns:1fr}}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:1rem 0 1.4rem}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.tier .price{font:700 1.4rem var(--serif)}
+.tier .who{color:var(--muted);font-size:.85rem;margin:.2rem 0}
+.proposal{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+
+/* Research room */
+.research-card{flex-direction:column;gap:6px}
+.research-card .lic{font-size:.78rem}
+.research-card .src{font-size:.8rem;color:var(--muted)}
+.lic-ok{color:var(--ok)}
+.lic-nc{color:var(--warn)}
+.unavailable{max-width:40rem;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:1rem 0}
+.unavailable h2{margin-top:0}
+.rights-table{margin:1rem 0 1.4rem;max-width:44rem}
+.school-off{opacity:.85}
+
+/* Verification steps */
+.steps{padding-left:1.2rem}
+.steps li{margin:.4rem 0}

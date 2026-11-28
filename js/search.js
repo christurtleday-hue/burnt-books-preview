@@ -62,6 +62,7 @@
         base,
         indexPath: (C.searchIndexPath || 'catalog/search/index.bin') + v,
         stubsPath: (C.stubPath || 'catalog/stubs.json') + v,
+        rightsRules: C.copyrightRules || null,
       });
     });
     return readyPromise;
@@ -79,6 +80,8 @@
         id,
         query,
         adultOK: !!opts.adultOK,
+        countryCode: opts.countryCode || 'strict',
+        rightsRules: opts.rightsRules || (window.CATALOG && window.CATALOG.copyrightRules) || null,
         workLimit: opts.workLimit,
         authorLimit: opts.authorLimit,
       });
