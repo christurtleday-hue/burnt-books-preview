@@ -18,9 +18,16 @@
   <div class="bar">
     <a class="brand" href="#/"><span class="ember" aria-hidden="true"></span>The Burnt Books</a>
     <div class="search" id="head-search"></div>
+    <label class="country-sel">Reading in
+      <select id="country-sel" aria-label="Country for public-domain availability">
+        <option value="">Not sure yet (AU, US &amp; EU)</option>
+      </select>
+    </label>
     <nav aria-label="Main">
       <a href="#/genres">All genres</a>
       <a href="#/browse">Browse</a>
+      <a href="#/research">Research</a>
+      <a href="#/schools">Schools</a>
       <a href="#/pricing">Read packs</a>
       <a href="#/about">Sources</a>
       <a href="#/account" id="acct">Sign in (demo)</a>
@@ -30,9 +37,10 @@
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="site">
-  <p>MVP template. Public-domain texts from Project Gutenberg; metadata from Wikidata (CC0) and Open Library (CC0). Summaries are original to The Burnt Books. Covers and shelf scenes are generated artwork, not the books' real covers or real photographs. Payments are not live.</p>
+  <p>MVP template. Public-domain texts from Project Gutenberg; metadata from Wikidata (CC0) and Open Library (CC0); open-access research metadata from DOAJ, Europe PMC, arXiv and OpenAlex (links only, no PDFs). Summaries are original to The Burnt Books. Covers and shelf scenes are generated artwork, not the books' real covers or real photographs. Payments are not live. Availability by country is a catalogue aid, not legal advice. <a href="#/schools">Schools</a> · <a href="#/research">Journals &amp; Research</a></p>
 </footer>
 <script src="js/catalog.js"></script>
+<script src="js/rights.js"></script>
 <script src="js/search.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/app.js"></script>
