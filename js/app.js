@@ -292,6 +292,53 @@
   const setAcct = () => { const u = getUser(); acctLink.textContent = u ? `My library (${u})` : 'Sign in (demo)'; };
   setAcct();
 
+  const demoUnlocked = () => !!getUser();
+  const safeNext = n => {
+    if (!n) return '';
+    let h = String(n);
+    if (h.startsWith('/') && !h.startsWith('//')) h = '#' + h;
+    if (!h.startsWith('#/')) return '';
+    if (h.startsWith('#/account') || h.includes('//')) return '';
+    return h;
+  };
+  const sourceInfo = v => {
+    const url = v && v.source && v.source.url;
+    if (!url) return null;
+    const name = ((v.source.name) || '').trim();
+    let label = 'Read at the official source';
+    if (/gutenberg/i.test(name) || /gutenberg\.org/i.test(url)) label = 'Read at Project Gutenberg';
+    else if (/standard\s*ebooks/i.test(name) || /standardebooks\.org/i.test(url)) label = 'Read at Standard Ebooks';
+    return { url, label, name: name || label };
+  };
+  const bestSource = w => {
+    const vs = (w && w.versions) || [];
+    const rank = s => /gutenberg\.org/i.test(s.url) ? 0 : /standardebooks\.org/i.test(s.url) ? 1 : 2;
+    return vs.map(sourceInfo).filter(Boolean).sort((a, b) => rank(a) - rank(b))[0] || null;
+  };
+  const sourceCtaHTML = (w, v) => {
+    const s = (v && sourceInfo(v)) || bestSource(w);
+    if (s) return `<p><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></p>
+      <p class="muted">We don’t host this text yet. The link opens the legitimate public-domain source.</p>`;
+    return `<div class="note"><b>Full text coming soon.</b> We don’t host this book yet, and there is no Project Gutenberg or Standard Ebooks link in the catalogue.</div>`;
+  };
+  const readHref = (wid, vid) => `#/read/${esc(wid)}/${esc(vid)}`;
+  const signInNextHref = next => `#/account?next=${encodeURIComponent(next)}`;
+  const hostedReadCTA = (w, v, kind, primary) => {
+    const href = readHref(w.id, v.id);
+    const titleBit = primary ? `: ${esc(v.title)}` : '';
+    if (kind === 'fanfic') {
+      return primary ? `<p><a class="btn" href="${href}">Start reading${titleBit}</a></p>` : `<a class="btn" href="${href}">Read free</a>`;
+    }
+    if (demoUnlocked()) {
+      const note = primary ? `<p class="muted">Preview: you are signed in on a demo account. This read is unlocked here and nothing is charged. When payments are live it will cost A$1.</p>` : '';
+      return primary ? `<p><a class="btn" href="${href}">Read (preview)${titleBit}</a></p>${note}` : `<a class="btn" href="${href}">Read (preview)</a>`;
+    }
+    const sign = signInNextHref(href);
+    const note = primary ? `<p class="muted">This read will cost A$1 when payments are live. On this preview, sign in to a demo account to open the book. Nothing is charged.</p>` : '';
+    return primary ? `<p><a class="btn" href="${sign}">Sign in (demo) to preview this read</a></p>${note}` : `<a class="btn" href="${sign}">Sign in (demo) to read</a>`;
+  };
+
+
   function home(params) {
     const eroticaHidden = (!adultOK && catById.erotica) ? (catById.erotica.adultCount || catById.erotica.total || 0) : 0;
     const nWorks = stubsLoaded ? works.length : ((C.totalWorks || works.length) - eroticaHidden);
@@ -505,14 +552,16 @@
     apply();
   }
 
-  function account() {
+  function account(params) {
     document.title = 'My library (demo) · The Burnt Books';
+    const next = safeNext(params && params.get('next'));
     const u = getUser();
     if (!u) {
       app.innerHTML = `${banner('Sign in', 'Demo accounts only: no password, stored on this device.', '<span class="mock">Demo</span>')}
         <div class="note"><b>This is a demo, not a real account.</b> There is no password and nothing is sent anywhere: your display name and shelf layout are kept in this browser only (localStorage). Real accounts come later.</div>
-        <form id="signin" class="signin"><label for="dn">Display name</label><input id="dn" name="dn" maxlength="40" required autocomplete="off" placeholder="e.g. Chris"><button class="btn" type="submit">Sign in (demo)</button></form>`;
-      document.getElementById('signin').addEventListener('submit', e => { e.preventDefault(); const v = document.getElementById('dn').value.trim().replace(/\s+/g, ' '); if (!v) return; try { localStorage.setItem(USER_KEY, v); } catch (er) {} setAcct(); location.hash = '#/account'; });
+        <form id="signin" class="signin"><label for="dn">Display name</label><input id="dn" name="dn" maxlength="40" required autocomplete="off" placeholder="e.g. Chris"><button class="btn" type="submit">Sign in (demo)</button></form>
+        ${next ? `<p class="muted">After you sign in you’ll go back to the book.</p>` : ''}`;
+      document.getElementById('signin').addEventListener('submit', e => { e.preventDefault(); const v = document.getElementById('dn').value.trim().replace(/\s+/g, ' '); if (!v) return; try { localStorage.setItem(USER_KEY, v); } catch (er) {} setAcct(); const dest = next || '#/account'; if ((location.hash || '#') === dest) account(); else location.hash = dest; });
       return;
     }
     const L = loadLayout(u);
@@ -791,8 +840,8 @@
         ${v.confidence && v.confidence !== w.confidence ? `<div style="margin-top:4px">${conf(v.confidence)}</div>` : ''}
         ${v.notes ? `<div class="rights">${esc(v.notes)}</div>` : ''}
         <div class="rights">Rights: <b>US</b> ${esc((v.rights && v.rights.US) || 'Unknown')} · <b>AU</b> ${esc((v.rights && v.rights.AU) || 'Unknown')}</div></td>
-      <td style="white-space:nowrap">${v.text ? (kind === 'fanfic' ? `<a class="btn" href="#/read/${esc(w.id)}/${esc(v.id)}">Read free</a>` : `<button type="button" class="btn js-buy-read" data-wid="${esc(w.id)}" data-vid="${esc(v.id)}" data-title="${esc(v.title)}">Read · A$1</button>`) : ''}
-        ${v.source && v.source.url ? `<div style="margin-top:6px"><a href="${esc(v.source.url)}" target="_blank" rel="noopener">${v.text ? 'Source' : 'View at source'}</a></div>` : ''}</td></tr>`).join('');
+      <td style="white-space:nowrap">${v.text ? hostedReadCTA(w, v, kind, false) : (sourceInfo(v) ? `<a class="btn" href="${esc(sourceInfo(v).url)}" target="_blank" rel="noopener">${esc(sourceInfo(v).label)}</a>` : `<span class="muted">Full text coming soon</span>`)}
+        ${v.text && v.source && v.source.url ? `<div style="margin-top:6px"><a href="${esc(v.source.url)}" target="_blank" rel="noopener">Source</a></div>` : ''}</td></tr>`).join('');
     const cl = (w.collections || []).map(c => colls[c]).filter(Boolean);
     const pc = catById[primaryCat(w)], strip = pc ? (pc.shelf ? pc : catById[pc.parent]) : null;
     const priceLine = lssPriceLine(kind);
@@ -816,7 +865,7 @@
           </div>
           ${!pendingSummary && s.keyPoints && s.keyPoints.length ? `<div class="summary"><ul>${s.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}</ul>${s.takeaway ? `<p class="takeaway">${esc(s.takeaway)}</p>` : ''}${s.versionNote ? `<div class="note"><b>About the versions:</b> ${esc(s.versionNote)}</div>` : ''}</div>` : ''}
           ${w.speculation ? `<div class="speculation"><h2>Speculation</h2><p>${esc(w.speculation)}</p></div>` : ''}
-          ${firstText ? (kind === 'fanfic' ? `<p><a class="btn" href="#/read/${esc(w.id)}/${esc(firstText.id)}">Start reading: ${esc(firstText.title)}</a></p>` : `<p><button type="button" class="btn js-buy-read" data-wid="${esc(w.id)}" data-vid="${esc(firstText.id)}" data-title="${esc(firstText.title)}">Read · A$1</button></p>`) : (w.versions && w.versions[0] && w.versions[0].source && w.versions[0].source.url ? `<p><a class="btn ghost" href="${esc(w.versions[0].source.url)}" target="_blank" rel="noopener">View at source</a></p>` : '')}
+          ${firstText ? hostedReadCTA(w, firstText, kind, true) : sourceCtaHTML(w)}
           <h2>Versions (${(w.versions || []).length})</h2>
           <table><thead><tr><th>Type</th><th>Version</th><th></th></tr></thead><tbody>${versions}</tbody></table>
           <h2>Sources and licences</h2>
@@ -870,24 +919,22 @@
       const words = data.word_count || (data.lss || '').trim().split(/\s+/).filter(Boolean).length;
       const body = `<article class="lss-body" id="lss-body" hidden>${paras}
         <p class="rights">${words ? words.toLocaleString() + ' words. ' : ''}${data.generated_by ? esc(data.generated_by) + '. ' : ''}Long Story Short retells the whole book, including the ending. It is not a substitute for the book.</p></article>`;
-      if (kind === 'fanfic') {
-        panel.innerHTML = `<div class="spoiler-gate"><p><b>Spoiler warning.</b> Long Story Short retells the whole book, in order, including the ending. Fan fiction Long Story Short is free, the same as its reads.</p>
+      const payBlurb = kind === 'pd'
+        ? 'Public-domain Long Story Short costs A$0.10, kept by the house. The full book costs A$1, also kept by the house, so the house receives A$1.10 if you unlock both.'
+        : 'A$0.10 unlocks Long Story Short. For author-published works this is opt-in: the house keeps 9c and the author gets 1c. The full book is A$1, so unlocking both costs A$1.10.';
+      if (kind === 'fanfic' || demoUnlocked()) {
+        const extra = kind === 'fanfic'
+          ? 'Fan fiction Long Story Short is free, the same as its reads.'
+          : 'Preview: you are signed in on a demo account, so Long Story Short is unlocked here and nothing is charged. When payments are live it will cost 10c.';
+        panel.innerHTML = `<div class="spoiler-gate"><p><b>Spoiler warning.</b> Long Story Short retells the whole book, in order, including the ending. ${esc(extra)}</p>
           <button type="button" class="btn" id="lss-reveal">Show Long Story Short</button></div>${body}`;
       } else {
-        const payBlurb = kind === 'pd'
-          ? 'Public-domain Long Story Short costs A$0.10, kept by the house. The full book costs A$1, also kept by the house, so the house receives A$1.10 if you unlock both.'
-          : 'A$0.10 unlocks Long Story Short. For author-published works this is opt-in: the house keeps 9c and the author gets 1c. The full book is A$1, so unlocking both costs A$1.10.';
+        const next = `#/work/${encodeURIComponent(w.id)}`;
         panel.innerHTML = `<div class="spoiler-gate" id="lss-gate"><p><b>Spoiler warning.</b> Long Story Short retells the whole book, in order, including the ending.</p>
           <p class="tab-price">${esc(priceLine)}</p>
           <p>${esc(payBlurb)}</p>
-          <button type="button" class="btn" id="lss-buy">Unlock Long Story Short — A$0.10</button></div>${body}`;
-        const buy = document.getElementById('lss-buy');
-        if (buy) buy.addEventListener('click', () => openPurchase({
-          title: 'Unlock Long Story Short',
-          priceLabel: 'A$0.10',
-          blurb: payBlurb + ' The full-read price stays A$1.',
-          action: 'Pay A$0.10'
-        }));
+          <p>On this preview, sign in to a demo account to open Long Story Short. Nothing is charged.</p>
+          <p><a class="btn" href="${signInNextHref(next)}">Sign in (demo) to preview Long Story Short</a></p></div>${body}`;
       }
       const reveal = document.getElementById('lss-reveal');
       if (reveal) reveal.addEventListener('click', () => {
@@ -915,14 +962,6 @@
         }
       }
     }).catch(() => fillComingSoon((!pendingSummary && s.short) || metadataTeaser(w)));
-    app.querySelectorAll('.js-buy-read').forEach(b => b.addEventListener('click', () => openPurchase({
-      title: 'Read “' + (b.dataset.title || w.title) + '”',
-      priceLabel: 'A$1',
-      action: 'Pay A$1',
-      blurb: kind === 'pd'
-        ? 'A public-domain read costs A$1, kept by the house. Packs apply. Long Story Short is an extra 10c, also kept by the house.'
-        : 'This read costs A$1. For author-published books the author receives A$0.60. Packs apply.',
-    })));
   }
 
   const PAGE = 16000;
@@ -937,34 +976,42 @@
     return t.split('\n').filter(l => !/project gutenberg/i.test(l)).join('\n').trim();
   }
   async function read(wid, vid, params) {
+    wid = decodeURIComponent(wid || '');
+    vid = decodeURIComponent(vid || '');
     let w = byId[wid];
     if (!w || !w.versions) {
       try { w = await loadWork(wid); } catch (e) { w = byId[wid]; }
     }
     if (w && !rightsOK(w)) { location.hash = '#/work/' + encodeURIComponent(wid); return; }
     const v = w && (w.versions || []).find(x => x.id === vid);
-    if (!v || !v.text) { app.innerHTML = '<h1>No hosted text</h1><p>This version is catalogue-only. Use the source link on the work page.</p>'; return; }
-    const kind = lssKind(w);
-    if (kind !== 'fanfic') {
-      app.innerHTML = `<p><a href="#/work/${esc(wid)}">← ${esc(w.title)}</a></p>
-        <h1>This read costs A$1</h1>
-        <p>${kind === 'pd' ? 'Public-domain books cost A$1 per read, kept by the house. Packs apply. Only fan fiction is free to read.' : 'This book costs A$1 per read. Packs apply. For author-published books the author receives A$0.60.'}</p>
-        <p><button type="button" class="btn" id="read-buy">Read · A$1</button></p>
-        <div class="note">Preview: purchases disabled. Nothing is charged. The reader opens after a real purchase, once payments are live.</div>`;
-      document.getElementById('read-buy').addEventListener('click', () => openPurchase({
-        title: 'Read “' + v.title + '”',
-        priceLabel: 'A$1',
-        action: 'Pay A$1',
-        blurb: kind === 'pd'
-          ? 'A public-domain read costs A$1, kept by the house. Packs apply.'
-          : 'This read costs A$1. Packs apply.',
-      }));
+    const kind = lssKind(w || {});
+    const back = w ? `<p><a href="#/work/${esc(wid)}">← ${esc(w.title)}</a></p>` : `<p><a href="#/">← The library</a></p>`;
+    if (!v || !v.text) {
+      app.innerHTML = `${back}<h1>Full text coming soon</h1>
+        <p>We don’t host this version yet, so it can’t be opened in the reader.</p>
+        ${sourceCtaHTML(w, v)}`;
+      return;
+    }
+    if (kind !== 'fanfic' && !demoUnlocked()) {
+      const href = readHref(wid, vid);
+      app.innerHTML = `${back}
+        <h1>Sign in to preview this read</h1>
+        <p>${kind === 'pd' ? 'Public-domain books will cost A$1 per read when payments are live, kept by the house. Packs will apply. Only fan fiction is free to read.' : 'This book will cost A$1 per read when payments are live. Packs will apply.'}</p>
+        <p>Purchases are not live on this preview. Sign in to a demo account to open the hosted text. Nothing is charged.</p>
+        <p><a class="btn" href="${signInNextHref(href)}">Sign in (demo) to preview this read</a></p>`;
       return;
     }
     app.innerHTML = '<p class="muted">Loading text…</p>';
     if (!textCache[v.text]) {
       try { const r = await fetch(v.text); if (!r.ok) throw new Error(r.status); textCache[v.text] = cleanText(await r.text()); }
-      catch (err) { app.innerHTML = `<h1>Could not load the text</h1><p class="muted">Run the site through a local web server (see README). ${esc(err)}</p>`; return; }
+      catch (err) {
+        const s = sourceInfo(v) || bestSource(w);
+        app.innerHTML = `${back}<h1>Could not load the text</h1>
+          <p>The hosted file didn’t load (${esc(err)}).</p>
+          ${s ? `<p><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></p>
+            <p class="muted">You can still read it at the legitimate public-domain source.</p>` : `<div class="note"><b>Full text coming soon.</b> We couldn’t open the hosted file, and there is no Project Gutenberg or Standard Ebooks link to fall back on.</div>`}`;
+        return;
+      }
     }
     const body = textCache[v.text];
     const pages = Math.max(1, Math.ceil(body.length / PAGE));
@@ -972,14 +1019,17 @@
     let start = (p - 1) * PAGE, end = Math.min(body.length, p * PAGE);
     if (p > 1) { const nl = body.lastIndexOf('\n\n', start); if (nl > start - 3000) start = nl + 2; }
     if (p < pages) { const nl = body.lastIndexOf('\n\n', end); if (nl > end - 3000) end = nl; }
-    const nav = `<nav class="pager" aria-label="Pages">${p > 1 ? `<a class="btn ghost" href="#/read/${wid}/${vid}?p=${p - 1}">← Previous</a>` : '<span></span>'}
-      <span class="muted">Page ${p} of ${pages}</span>${p < pages ? `<a class="btn ghost" href="#/read/${wid}/${vid}?p=${p + 1}">Next →</a>` : '<span></span>'}</nav>`;
+    const nav = `<nav class="pager" aria-label="Pages">${p > 1 ? `<a class="btn ghost" href="#/read/${encodeURIComponent(wid)}/${encodeURIComponent(vid)}?p=${p - 1}">← Previous</a>` : '<span></span>'}
+      <span class="muted">Page ${p} of ${pages}</span>${p < pages ? `<a class="btn ghost" href="#/read/${encodeURIComponent(wid)}/${encodeURIComponent(vid)}?p=${p + 1}">Next →</a>` : '<span></span>'}</nav>`;
+    const credit = kind === 'fanfic'
+      ? 'Free to read (fan fiction).'
+      : 'Preview: you are signed in on a demo account, so this read is unlocked and nothing is charged. When payments are live, a public-domain read will cost A$1.';
     app.innerHTML = `<div class="reader">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="#/work/${esc(wid)}">← ${esc(w.title)}</a>
         <div class="reader-tools" aria-label="Reading settings"><span class="muted" style="font-size:.85rem">Text size</span><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Larger text">A+</button></div></div>
       <h1 style="font-size:1.9rem">${esc(v.title)}</h1>
-      <p class="muted">${esc(v.contributors.join('; '))} · ${esc(v.year)} · <span class="lbl ${esc(v.label)}">${esc(v.label)}</span> ${conf(v.confidence || w.confidence)}</p>
-      <div class="note">Free to read (fan fiction). Text derived from <a href="${esc(v.source.url)}" target="_blank" rel="noopener">${esc(v.source.name)}</a>. US: ${esc(v.rights.US)}. AU: ${esc(v.rights.AU)}.</div>
+      <p class="muted">${esc((v.contributors || []).join('; '))} · ${esc(v.year)} · <span class="lbl ${esc(v.label)}">${esc(v.label)}</span> ${conf(v.confidence || w.confidence)}</p>
+      <div class="note">${credit} Text derived from <a href="${esc(v.source && v.source.url || '')}" target="_blank" rel="noopener">${esc((v.source && v.source.name) || 'the source')}</a>. US: ${esc((v.rights && v.rights.US) || 'Unknown')}. AU: ${esc((v.rights && v.rights.AU) || 'Unknown')}.</div>
       ${nav}<article class="page"><pre>${esc(body.slice(start, end)).replace(/(^|[\s(“"'])_([^_\n]{1,80})_(?=[\s.,;:!?)”"']|$)/gm, "$1<em>$2</em>")}</pre></article>${nav}</div>`;
     app.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => {
       const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reader-size')) || 21;
@@ -1302,7 +1352,7 @@
     else if (r === 'read') read(parts[1], parts[2], params);
     else if (r === 'pricing') pricing();
     else if (r === 'about') about();
-    else if (r === 'account' || r === 'library') account();
+    else if (r === 'account' || r === 'library') account(params);
     else home(params);
     if (r !== 'read') window.scrollTo(0, 0);
   }
